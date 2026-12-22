@@ -11,7 +11,7 @@ function now(tz){let p;try{p=Object.fromEntries(new Intl.DateTimeFormat('en-US',
 const uid=()=>{const a=new Uint8Array(12);(root.crypto||globalThis.crypto).getRandomValues(a);return[...a].map(x=>x.toString(36).padStart(2,'0')).join('').slice(0,20)};
 const it=(id,name,price,min,desc,x)=>({id,name,price,min,desc:desc||'',on:true,...x});
 const shop=()=>({media:media(),name:'Northside Detail',slug:'northside',phone:'(555) 014-2277',tag:'Mobile detailing. We bring the water and power.',color:'#ff5a1f',tz:'',
- days:[1,2,3,4,5,6],open:540,close:1140,buffer:30,lead:3,crew:1,mobile:true,goal:1800,review:'',auto:false,
+ days:[1,2,3,4,5,6],open:540,close:1140,buffer:30,lead:3,crew:1,mobile:true,goal:1800,review:'',auto:false,ads:'',
  deposit:20,payLink:'',policy:'Free to cancel or move up to 24 hours before. After that the deposit is kept.',
  zones:[{id:'z1',name:'Home area',zips:'22601, 22602, 22603',fee:0},{id:'z2',name:'Nearby',zips:'22655, 22630, 22657',fee:20}],outside:40,outsideOn:true,
  promos:[{id:'p1',code:'FIRST10',pct:10,on:true}],

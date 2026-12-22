@@ -15,6 +15,8 @@ services:
         value: "1"
       - key: ADMIN_EMAIL
         sync: false
+      - key: ADS_TAGS
+        value: rivera-s-auto-detailing=AW-17955699199/wN9YCJD5wdIdEP_z-PFC
     disk:
       name: data
       mountPath: /var/data

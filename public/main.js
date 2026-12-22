@@ -21,7 +21,7 @@ const shrink=(f,max,q,type)=>new Promise((ok,no)=>{const u=URL.createObjectURL(f
 
 const call=async(m,u,b)=>{let r;try{r=await fetch('/api/'+u,{method:m,headers:b?{'Content-Type':'application/json'}:{},body:b?JSON.stringify(b):undefined})}catch(e){throw Error('No connection. Try again.')}const o=await r.json().catch(()=>({}));if(!r.ok){const e=Error(o.error||'Something went wrong.');e.code=r.status;throw e}return o};
 const Remote={load:async()=>{D=await call('GET','state');Core.up(D.shop)},image:async d=>(await call('POST','image',{d})).src,saveShop:()=>call('PUT','shop',D.shop),put:(k,o)=>call('PUT',`item/${k}/${o.id}`,o),del:(k,id)=>call('DELETE',`item/${k}/${id}`,{}),
- open:async slug=>{P=await call('GET','p/'+slug)},promo:c=>call('POST',`p/${P.shop.slug}/promo`,{code:c}),lead:l=>call('POST',`p/${P.shop.slug}/lead`,l),book:(q,c,photos,promo)=>call('POST',`p/${P.shop.slug}/book`,{q,c,photos,promo:promo?.code}),track:t=>call('GET','t/'+t),cancel:t=>call('POST',`t/${t}/cancel`,{})};
+ open:async slug=>{P=await call('GET','p/'+slug);self.gads&&gads(P.shop.ads)},promo:c=>call('POST',`p/${P.shop.slug}/promo`,{code:c}),lead:l=>call('POST',`p/${P.shop.slug}/lead`,l),book:(q,c,photos,promo)=>call('POST',`p/${P.shop.slug}/book`,{q,c,photos,promo:promo?.code}),track:t=>call('GET','t/'+t),cancel:t=>call('POST',`t/${t}/cancel`,{})};
 const KEY='foamline-v1';
 const Local={async load(){if(!D){try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!D?.shop)D=Core.demo();Core.up(D.shop)}},
  async image(d){return d},

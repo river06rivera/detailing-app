@@ -57,3 +57,7 @@ Set `ADMIN_EMAIL` on the host to your own login email (separate several with com
 3D coupe and wheels: "Car Concept" by Eric Chadwick, (c) 2024 Darmstadt Graphics Group GmbH, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Simplified, with textures and plate removed. Keep the credit in Setup. three.js: MIT. Archivo: SIL Open Font License.
 
 Shop pictures are stored in the same database file, so one backup covers everything.
+
+## Google Ads booking tracking
+
+Each shop can paste its Google Ads conversion code (the `send_to` value, like `AW-123456789/AbC-dEf`) in Setup, Brand and link. The booking page then loads the Google tag and counts every finished booking with its price. You can also fill codes in at startup with `ADS_TAGS=slug=AW-.../label;other-slug=AW-.../label`; it only fills a shop whose code is empty.

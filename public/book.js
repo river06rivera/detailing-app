@@ -66,7 +66,7 @@ unphoto(v){B.photos.splice(+v,1);drawCust()},
 async promo(code){if(!code){B.promo=null;drawCust();return true}try{B.promo=await Store.promo(code);toast(`${B.promo.pct}% off added`);drawCust();return true}catch(e){B.promo=null;drawCust();bad(e.message,'promo');$('promo').value=code;return false}},
 async lead(){B.c.name=$('ln').value;B.c.phone=$('lp').value;try{await Store.lead({name:B.c.name,phone:B.c.phone,q:B.q});B.saved=1;drawCust();toast('Quote saved')}catch(e){bad(e.message,'lp')}},
 async book(){if($('agree')&&!B.agree)return bad('Tick the box to accept the cancellation policy.','agree');busyBtn=1;$('go').disabled=true;
- try{const r=await Store.book(B.q,B.c,B.photos,B.promo);T=await Store.track(r.token);B={...fresh(),c:B.c};shown=0;if(API)history.pushState(0,'','/t/'+r.token);drawCust(1)}
+ try{const v=bq().total,r=await Store.book(B.q,B.c,B.photos,B.promo);self.gadsBooked&&gadsBooked(P.shop.ads,v,r.token);T=await Store.track(r.token);B={...fresh(),c:B.c};shown=0;if(API)history.pushState(0,'','/t/'+r.token);drawCust(1)}
  catch(e){if(/time was just taken/.test(e.message)){await Store.open(P.shop.slug).catch(()=>{});B.step='time';B.q.start=null;drawCust(1);toast(e.message)}else{$('go').disabled=false;bad(e.message,{name:'c-name','10-digit':'c-phone',make:'c-car',address:'c-addr'}[Object.keys({name:1,'10-digit':1,make:1,address:1}).find(k=>e.message.includes(k))])}}busyBtn=0},
 async restart(){await Store.open(P.shop.slug);if(API)history.pushState(0,'','/b/'+P.shop.slug);T=null;B={...fresh(),c:B.c};shown=0;drawCust(1)},
 async tcancel(){if(!T.sure){T.sure=1;return drawCust()}try{await Store.cancel(T.job.token);T=await Store.track(T.job.token);drawCust(1)}catch(e){toast(e.message)}}});
