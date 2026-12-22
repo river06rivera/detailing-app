@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Foamline detailing app</title>
+<meta name="claude:search" content="Booking and shop management app for auto detailers, with a real-time 3D car that gets dirty, washed and glossy as a customer builds a quote. Customers price, book and track a detail. The shop side runs the day: schedule, job timer, checklists, before and after photos, clients, leads, profit and pricing. Dark studio look. Also: detailing CRM, instant quote tool, mobile detailing scheduler.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0c0e"><!--api-->
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="app.css"></head>
+<body><div id="studio" aria-hidden="true"></div>
+<div id="hero" aria-hidden="true"></div>
+<header id="top"><b id="brand"></b><div class="seg" id="sw" role="group" aria-label="Side"><button id="v-cust" data-a="view" data-v="cust">Customer</button><button id="v-desk" data-a="view" data-v="desk">Shop</button></div></header>
+<main id="cust"><section id="panel"><h1>Loading</h1></section><div id="bar" hidden></div></main>
+<main id="desk" hidden></main><div id="sheet" role="dialog" aria-modal="true" hidden></div><div id="toast" role="status"></div>
+<script src="three.min.js"></script><script src="GLTFLoader.js"></script><script src="car-model.js"></script><script src="bodies.js"></script><script src="car.js"></script>
+<script src="core.js"></script><script src="main.js"></script><script src="book.js"></script><script src="desk.js"></script><script src="start.js"></script>
+</body></html>
