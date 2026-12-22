@@ -22,6 +22,10 @@ Use a host that runs Node and keeps a disk between deploys (Render, Railway, Fly
 
 Without a persistent disk, every deploy erases all shops. Run one copy of the server only. Back up `app.db` every day.
 
+## Approving shops
+
+Set `ADMIN_EMAIL` on the host to your own login email (separate several with commas). That account sees a **Shops** tab under Setup, where you approve new shops, turn off a booking link, or pause an account. New shops can sign up and set up, but customers cannot book them until you approve them.
+
 ## Manage accounts
 
     node server.js reset EMAIL NEWPASSWORD
