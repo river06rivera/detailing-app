@@ -30,7 +30,7 @@ async function boot(saved){document.body.classList.toggle('api',API);$('sw').hid
  const[,r,id]=location.pathname.split('/');
  try{if(API&&(!r||r==='login'||r==='signup')){try{await Store.load();if(r)history.replaceState(0,'','/');showSide('desk');drawDesk(1)}catch(e){if(e.code!==401)toast(e.message);authUI(r==='signup'?'signup':'login')}}
   else if(API&&r==='t'){T=await Store.track(id);P={shop:T.shop,busy:[]};showSide('cust');drawCust(1)}
-  else if(API){await Store.open(id);showSide('cust');drawCust(1)}
+  else if(API){await Store.open(id);showSide('cust');drawCust(1);const pc=new URLSearchParams(location.search).get('code');if(pc&&P.shop.hasPromo){try{B.promo=await Store.promo(pc);drawCust();toast(`${B.promo.pct}% off is on your quote`)}catch(e){}}}
   else{await Store.load();await Store.open();if(saved?.B){B=saved.B;V=saved.V;T=saved.t?await Store.track(saved.t).catch(()=>null):null}showSide(saved?.side||'cust');side==='desk'?drawDesk():drawCust()}
  }catch(e){$('panel').innerHTML=`<h1>${esc(e.message)}</h1><p>Check the link, or ask the shop for a new one.</p>`;P=P||{shop:Core.shop(),busy:[]}}
  /* the page is usable before the car arrives; without WebGL it simply stays dark */
